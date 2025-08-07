@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch API with CORS Fix</title>
+</head>
+<body>
+
+  <h1>Fetch Users from API</h1>
+  <button onclick="getData()">Get Users</button>
+
+
+
+  
+
+</body>
+<script>
+   async function getData() {
+  const url = "https://www.apirequest.in/user/api/";
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Response status: ${response.status}`);
+    }
+
+    const json = await response.json();
+    console.log(json);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+   
+  </script>
+</html>
